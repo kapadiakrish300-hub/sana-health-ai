@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sana Health AI - Log In</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <!-- Theme Toggle button in Top Corner -->
+    <button class="theme-toggle-btn auth-theme-btn" id="theme-toggle" title="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> Sana Health <span>AI</span>
+            </a>
+            <h2>Welcome Back</h2>
+            <p>Enter your credentials to access your dashboard</p>
+        </div>
+
+        <form class="auth-form" onsubmit="handleLoginSubmit(event)">
+            <div class="auth-group">
+                <label for="login-email">Email Address</label>
+                <div class="auth-input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="auth-group">
+                <label for="login-password">Password</label>
+                <div class="auth-input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 4px 0;">
+                <label class="auth-checkbox">
+                    <input type="checkbox" id="remember-me">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" style="font-size: 13px; color: var(--primary); text-decoration: none; font-weight: 500;" onclick="alert('Password recovery is not configured in this offline suite.')">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-btn">Log In</button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="register.html">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Theme persistence and Submit redirect Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            initTheme();
+        });
+
+        function initTheme() {
+            const themeBtn = document.getElementById("theme-toggle");
+            const savedTheme = localStorage.getItem("theme");
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            
+            if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+                setDarkTheme(true);
+            } else {
+                setDarkTheme(false);
+            }
+
+            themeBtn.addEventListener("click", () => {
+                const isDark = document.body.classList.contains("dark-theme");
+                setDarkTheme(!isDark);
+            });
+        }
+
+        function setDarkTheme(isDark) {
+            const themeBtnIcon = document.querySelector("#theme-toggle i");
+            if (isDark) {
+                document.body.classList.add("dark-theme");
+                localStorage.setItem("theme", "dark");
+                if (themeBtnIcon) themeBtnIcon.className = "fa-solid fa-sun";
+            } else {
+                document.body.classList.remove("dark-theme");
+                localStorage.setItem("theme", "light");
+                if (themeBtnIcon) themeBtnIcon.className = "fa-solid fa-moon";
+            }
+        }
+
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById("login-email").value;
+            localStorage.setItem("user_email", email);
+            localStorage.setItem("sana_user_logged_in", "true");
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const redirectView = urlParams.get("redirect") || "assistant";
+            window.location.href = "index.html?login=success&view=" + redirectView;
+        }
+    </script>
+</body>
+</html>

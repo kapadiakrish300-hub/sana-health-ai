@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sana Health AI - Register</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <!-- Theme Toggle button in Top Corner -->
+    <button class="theme-toggle-btn auth-theme-btn" id="theme-toggle" title="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> Sana Health <span>AI</span>
+            </a>
+            <h2>Get Started</h2>
+            <p>Create a secure account to begin your health journey</p>
+        </div>
+
+        <form class="auth-form" onsubmit="handleRegisterSubmit(event)">
+            <div class="auth-group">
+                <label for="register-name">Full Name</label>
+                <div class="auth-input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="register-name" placeholder="John Doe" required autocomplete="name">
+                </div>
+            </div>
+
+            <div class="auth-group">
+                <label for="register-email">Email Address</label>
+                <div class="auth-input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="register-email" placeholder="name@example.com" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="auth-group">
+                <label for="register-password">Password</label>
+                <div class="auth-input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="register-password" placeholder="••••••••" required autocomplete="new-password" minlength="6">
+                </div>
+            </div>
+
+            <div class="auth-group">
+                <label for="register-confirm">Confirm Password</label>
+                <div class="auth-input-wrapper">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <input type="password" id="register-confirm" placeholder="••••••••" required autocomplete="new-password" minlength="6">
+                </div>
+            </div>
+
+            <div class="auth-group" style="margin: 4px 0;">
+                <label class="auth-checkbox">
+                    <input type="checkbox" id="terms-agree" required>
+                    <span>I agree to the <a href="#" style="color: var(--primary); text-decoration: none;" onclick="alert('Terms & Conditions are standard health platform disclaimers.')">Terms & Conditions</a></span>
+                </label>
+            </div>
+
+            <button type="submit" class="auth-btn">Sign Up</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Log In</a>
+        </div>
+    </div>
+
+    <!-- Theme persistence and Submit redirect Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            initTheme();
+        });
+
+        function initTheme() {
+            const themeBtn = document.getElementById("theme-toggle");
+            const savedTheme = localStorage.getItem("theme");
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            
+            if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+                setDarkTheme(true);
+            } else {
+                setDarkTheme(false);
+            }
+
+            themeBtn.addEventListener("click", () => {
+                const isDark = document.body.classList.contains("dark-theme");
+                setDarkTheme(!isDark);
+            });
+        }
+
+        function setDarkTheme(isDark) {
+            const themeBtnIcon = document.querySelector("#theme-toggle i");
+            if (isDark) {
+                document.body.classList.add("dark-theme");
+                localStorage.setItem("theme", "dark");
+                if (themeBtnIcon) themeBtnIcon.className = "fa-solid fa-sun";
+            } else {
+                document.body.classList.remove("dark-theme");
+                localStorage.setItem("theme", "light");
+                if (themeBtnIcon) themeBtnIcon.className = "fa-solid fa-moon";
+            }
+        }
+
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById("register-name").value;
+            const email = document.getElementById("register-email").value;
+            const password = document.getElementById("register-password").value;
+            const confirm = document.getElementById("register-confirm").value;
+
+            if (password !== confirm) {
+                alert("Passwords do not match! Please check your credentials.");
+                return;
+            }
+
+            localStorage.setItem("user_name", name);
+            localStorage.setItem("user_email", email);
+            localStorage.setItem("sana_user_logged_in", "true");
+            window.location.href = "index.html?login=success";
+        }
+    </script>
+</body>
+</html>
